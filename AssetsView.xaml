@@ -1,0 +1,76 @@
+<UserControl x:Class="RepairDesk.UI.Views.AssetsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Margin="8">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Filters -->
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+            <TextBox Width="240" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox Width="140" SelectedValue="{Binding SelectedType}" SelectedValuePath="Content">
+                <ComboBoxItem Content=""/>
+                <ComboBoxItem Content="Laptop"/>
+                <ComboBoxItem Content="Vehicle"/>
+            </ComboBox>
+            <Button Content="Otsi" Command="{Binding SearchCommand}" />
+            <Button Content="Uus" Command="{Binding NewCommand}" />
+            <Button Content="Salvesta" Command="{Binding SaveCommand}" />
+            <Button Content="Kustuta" Command="{Binding DeleteCommand}" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="AssetTag" Binding="{Binding AssetTag}" Width="*"/>
+                    <DataGridTextColumn Header="Nimi" Binding="{Binding DisplayName}" Width="2*"/>
+                    <DataGridTextColumn Header="Tüüp" Binding="{Binding Type}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Detail form -->
+            <Border Grid.Column="1" Margin="12,0,0,0" Padding="12" BorderThickness="1" BorderBrush="LightGray">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Detail" FontWeight="SemiBold" FontSize="16"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" Text="Tüüp"/>
+                        <ComboBox Width="200" SelectedValue="{Binding Edit.Type}" SelectedValuePath="Content">
+                            <ComboBoxItem Content="Laptop"/>
+                            <ComboBoxItem Content="Vehicle"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" Text="AssetTag"/>
+                        <TextBox Width="240" Text="{Binding Edit.AssetTag, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" Text="Nimi"/>
+                        <TextBox Width="240" Text="{Binding Edit.DisplayName, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" Text="Serial"/>
+                        <TextBox Width="240" Text="{Binding Edit.SerialNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" Text="VIN"/>
+                        <TextBox Width="240" Text="{Binding Edit.Vin, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <TextBlock Foreground="DarkRed" TextWrapping="Wrap" Text="{Binding ErrorText}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

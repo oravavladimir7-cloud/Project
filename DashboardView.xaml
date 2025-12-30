@@ -1,0 +1,13 @@
+<UserControl x:Class="RepairDesk.UI.Views.DashboardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="16">
+        <StackPanel>
+            <TextBlock Text="RepairDesk – MVP" FontSize="24" FontWeight="SemiBold"/>
+            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap">
+                Domeen: remonditellimused (WorkOrders) + inventar/assetid (Assets) + kliendid.
+                Nõuded: DDD kihid, MVVM, EF Core 8, pärilus (TPH), 1-N, N-N, workflow, CSV eksport.
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</UserControl>
